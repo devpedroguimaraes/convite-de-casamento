@@ -16,3 +16,11 @@ body{background:#363d2e}.shell{background:#e4e6d5;box-shadow:0 22px 100px #111b1
 .curl-back{transform:rotateY(180deg);background:#edece0}
 .curl-shadow{position:absolute;z-index:4;top:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(90deg,#303c26,transparent);opacity:0}
 .album{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* Convite gestual: nenhuma seta ou indicador de navegação. */
+.album{perspective:4000px;cursor:grab;outline:none;touch-action:none}
+.album:active{cursor:grabbing}
+.page{padding-bottom:clamp(64px,10vh,92px)}
+.frame,.letter:before,.closing:before,.event:before{bottom:58px}
+.gesture{bottom:calc(19px + env(safe-area-inset-bottom));font-size:12px}
+@media(max-height:650px){.page{padding-bottom:53px}.frame,.letter:before,.closing:before,.event:before{bottom:47px}.gesture{bottom:calc(13px + env(safe-area-inset-bottom))}}
