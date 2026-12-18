@@ -1,0 +1,8 @@
+CONVITE DE CASAMENTO — PEDRO & EDUARDA
+
+1. Extraia todos os arquivos do ZIP em uma única pasta.
+2. Abra o arquivo index.html no navegador para visualizar.
+3. Arraste a página da direita para a esquerda para avançar e da esquerda para a direita para voltar. As setas também funcionam. A virada acompanha o dedo e termina lentamente, com curvatura da folha e sombra realista.
+4. Para publicar, envie todos os arquivos desta pasta para uma hospedagem estática (por exemplo, GitHub Pages).
+
+A data, o horário e o local estão provisórios. A imagem floral é ilustrativa.
