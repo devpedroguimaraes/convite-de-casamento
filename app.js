@@ -1,8 +1,52 @@
 'use strict';
-const album=document.querySelector('#album'),track=document.querySelector('#track'),sheets=[...document.querySelectorAll('.sheet')],pages=sheets.map(s=>s.querySelector('.page')),announcement=document.querySelector('#announcement'),gesture=document.querySelector('#gesture');
+const album=document.querySelector('#album'),track=document.querySelector('#track'),sheets=[...document.querySelectorAll('.sheet')],pages=sheets.map(s=>s.querySelector('.page')),announcement=document.querySelector('#announcement');
 const last=sheets.length-1,reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
 const TURN_MS=2800, PANELS=24, PERSPECTIVE=4000;
 let index=0,drag=null,turn=null,locked=false,wheelBlocked=false,wheelTimer,raf=0;
+const soundControl=document.querySelector('#sound-control'),music=document.querySelector('#music'),paperSound=document.querySelector('#paper-sound');
+const audioConfig=window.CASAMENTO||{};
+let soundEnabled=false,autoPending=audioConfig.musicaAutoplay!==false,playAttempt=0;
+music.src=audioConfig.musicaArquivo||'musica.mp3';
+music.volume=Number.isFinite(audioConfig.musicaVolume)?clamp(audioConfig.musicaVolume):.30;
+paperSound.volume=.25;
+function updateSoundControl(){
+  // O controle de som não é navegação. Fica visível na capa apenas se
+  // a trilha estiver tocando, permitindo desligar o áudio a qualquer momento.
+  soundControl.hidden=index===0&&!soundEnabled;
+  soundControl.setAttribute('aria-pressed',String(soundEnabled));
+  soundControl.setAttribute('aria-label',soundEnabled?'Desativar música e som de papel':'Ativar música e som de papel');
+}
+async function startSound(){
+  const id=++playAttempt;
+  try{
+    await music.play();
+    if(id!==playAttempt)return;
+    soundEnabled=true;autoPending=false;updateSoundControl();
+  }catch{
+    if(id!==playAttempt)return;
+    soundEnabled=false;updateSoundControl();
+  }
+}
+function stopSound(){
+  ++playAttempt;autoPending=false;soundEnabled=false;
+  music.pause();paperSound.pause();updateSoundControl();
+}
+soundControl.addEventListener('click',()=>{
+  if(soundEnabled||!music.paused){stopSound();return}
+  autoPending=false;startSound();
+});
+// Tenta tocar imediatamente. Navegadores que bloqueiam autoplay com áudio
+// liberam a nova tentativa no primeiro toque/clique ou tecla do visitante.
+if(autoPending){
+  startSound();
+  const retry=event=>{
+    if(autoPending&&!soundEnabled&&event.isTrusted&&!(event.target instanceof Element&&event.target.closest('#sound-control')))startSound();
+  };
+  document.addEventListener('pointerup',retry,{capture:true});
+  document.addEventListener('click',retry,{capture:true});
+  document.addEventListener('keydown',retry,{capture:true});
+}
+function playPaper(){if(soundEnabled){paperSound.currentTime=0;paperSound.play().catch(()=>{});}}
 
 function reset(){
   sheets.forEach((s,i)=>{
@@ -13,7 +57,8 @@ function reset(){
     pages[i].setAttribute('aria-hidden',String(i!==index));pages[i].inert=i!==index;
   });
   announcement.textContent='Página '+(index+1)+' de '+sheets.length;
-  gesture.textContent=index===0?'Arraste para a esquerda para virar a página':index===last?'Arraste para a direita para voltar':'Arraste para virar a página';
+  updateSoundControl();
+
 }
 
 function prepare(target){
@@ -28,7 +73,7 @@ function prepare(target){
   for(let i=0;i<PANELS;i++){
     const strip=document.createElement('div');strip.className='curl-strip';strip.style.width=(step+0.8)+'px';
     const front=document.createElement('div');front.className='curl-front';
-    const clone=pages[forward?index:target].cloneNode(true);clone.removeAttribute('aria-hidden');clone.inert=true;clone.style.width=w+'px';clone.style.height=h+'px';clone.style.left=(-i*step)+'px';clone.style.right='auto';
+    const clone=pages[forward?index:target].cloneNode(true);clone.removeAttribute('aria-hidden');clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));clone.inert=true;clone.style.width=w+'px';clone.style.height=h+'px';clone.style.left=(-i*step)+'px';clone.style.right='auto';
     const light=document.createElement('div');light.className='curl-light';front.append(clone,light);
     const back=document.createElement('div');back.className='curl-back';const backside=document.createElement('div');backside.className='curl-back-light';back.append(backside);
     strip.append(front,back);layer.append(strip);panels.push({strip,light,backside});
@@ -123,7 +168,7 @@ function complete(commit,t){
 }
 function finish(commit){
   if(!turn||locked)return;
-  locked=true;cancelAnimationFrame(raf);
+  locked=true;cancelAnimationFrame(raf);if(commit)playPaper();
   const t=turn,end=commit?1:0,from=t.p,distance=Math.abs(end-from);
   if(reduced.matches){complete(commit,t);return}
   // A página completa leva quase 3 segundos, com aceleração e frenagem graduais.
@@ -142,7 +187,7 @@ function go(n){
   prepare(n);finish(true);
 }
 album.addEventListener('pointerdown',e=>{
-  if(locked||turn||drag||e.button!==0||!e.isPrimary)return;
+  if(locked||turn||drag||e.button!==0||!e.isPrimary||e.target.closest('button,a,input,select,textarea'))return;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
   album.setPointerCapture(e.pointerId);
 });
@@ -165,5 +210,5 @@ album.addEventListener('pointerup',e=>{
 album.addEventListener('pointercancel',()=>{drag=null;if(turn)finish(false)});
 window.addEventListener('resize',()=>{if(turn){cancelAnimationFrame(raf);drag=null;complete(false,turn)}});
 album.addEventListener('wheel',e=>{e.preventDefault();clearTimeout(wheelTimer);const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!wheelBlocked&&!locked&&Math.abs(d)>15){wheelBlocked=true;go(index+(d>0?1:-1))}wheelTimer=setTimeout(()=>wheelBlocked=false,TURN_MS)},{passive:false});
-document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?last:index+(['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:-1))}});
+document.addEventListener('keydown',e=>{if(e.target.closest('button,a,input,select,textarea'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?last:index+(['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:-1))}});
 reset();

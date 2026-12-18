@@ -1,9 +1,12 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
+Versão 7 — Reprodução automática (trilha provisória)
 
-1. Extraia todos os arquivos em uma pasta.
-2. Abra index.html no navegador.
-3. Arraste a folha para a esquerda para avançar ou para a direita para voltar. O movimento acompanha o dedo e permanece parado enquanto você mantém o dedo imóvel. Solte para concluir ou retornar.
-4. Para publicar, envie todos os arquivos para sua hospedagem estática.
+1. Extraia todos os arquivos em uma pasta e abra index.html.
+2. Arraste a folha para a esquerda (avançar) ou para a direita (voltar). Não há controles de navegação.
+3. A trilha tenta iniciar automaticamente ao abrir o convite. Caso o navegador impeça isso, tenta novamente no primeiro toque/clique. O controle Som permite desligar. A versão usa a trilha original provisória; para incluir Esperando na Janela, substitua musicaArquivo em casamento.js por uma gravação autorizada.
+4. Preencha casamento.js com os dados reais: data ISO com fuso, locais, endereços, traje, fotos, história, lista de presentes e WhatsApp (DDI + DDD + número).
+5. A contagem regressiva e o calendário serão exibidos com a data configurada. Mapas, presentes e WhatsApp só aparecem quando seus dados específicos estiverem preenchidos. A confirmação acontece no WhatsApp; não há armazenamento nem envio automático pelo convite.
+6. Envie todos os arquivos, incluindo imagens e áudios, para hospedagem estática quando estiver pronto.
 
-Não há botões de navegação. No computador, arraste com o mouse ou use as setas do teclado.
-Data, horário e local provisórios.
+O visual usa uma imagem floral e textura de papel criadas para este projeto. A música instrumental e o som de papel são originais, sintetizados para o convite.
+Dados reais ainda pendentes; não há fotos do casal nesta versão.
