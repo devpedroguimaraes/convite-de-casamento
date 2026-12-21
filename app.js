@@ -3,50 +3,66 @@ const album=document.querySelector('#album'),track=document.querySelector('#trac
 const last=sheets.length-1,reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
 const TURN_MS=2800, PANELS=24, PERSPECTIVE=4000;
 let index=0,drag=null,turn=null,locked=false,wheelBlocked=false,wheelTimer,raf=0;
-const soundControl=document.querySelector('#sound-control'),music=document.querySelector('#music'),paperSound=document.querySelector('#paper-sound');
+const music=document.querySelector('#music');
 const audioConfig=window.CASAMENTO||{};
-let soundEnabled=false,autoPending=audioConfig.musicaAutoplay!==false,playAttempt=0;
-music.src=audioConfig.musicaArquivo||'musica.mp3';
+const musicRate=Number.isFinite(audioConfig.musicaVelocidade)?audioConfig.musicaVelocidade:1.13;
+const musicFile=audioConfig.musicaArquivo||'velha-infancia-piano.mp3';
+if(music.getAttribute('src')!==musicFile)music.src=musicFile;
+function applyMusicRate(){music.defaultPlaybackRate=musicRate;music.playbackRate=musicRate;music.preservesPitch=true;}
+applyMusicRate();
+music.addEventListener('loadedmetadata',applyMusicRate);
 music.volume=Number.isFinite(audioConfig.musicaVolume)?clamp(audioConfig.musicaVolume):.30;
-paperSound.volume=.25;
-function updateSoundControl(){
-  // O controle de som não é navegação. Fica visível na capa apenas se
-  // a trilha estiver tocando, permitindo desligar o áudio a qualquer momento.
-  soundControl.hidden=index===0&&!soundEnabled;
-  soundControl.setAttribute('aria-pressed',String(soundEnabled));
-  soundControl.setAttribute('aria-label',soundEnabled?'Desativar música e som de papel':'Ativar música e som de papel');
+music.autoplay=false;
+
+// Reprodução automática sem controles visíveis. Se o navegador bloquear,
+// o primeiro gesto normal no convite libera o áudio, sem botão adicional.
+const unlockEvents=['pointerdown','pointerup','touchend','click','keydown'];
+let unlocked=false;
+function removeUnlockListeners(){
+  unlocked=true;
+  unlockEvents.forEach(type=>document.removeEventListener(type,retrySound,true));
 }
-async function startSound(){
-  const id=++playAttempt;
-  try{
-    await music.play();
-    if(id!==playAttempt)return;
-    soundEnabled=true;autoPending=false;updateSoundControl();
-  }catch{
-    if(id!==playAttempt)return;
-    soundEnabled=false;updateSoundControl();
-  }
+function startSound(){
+  applyMusicRate();
+  try {
+    const result=music.play();
+    if(result)result.then(removeUnlockListeners).catch(()=>{});
+  }catch{}
 }
-function stopSound(){
-  ++playAttempt;autoPending=false;soundEnabled=false;
-  music.pause();paperSound.pause();updateSoundControl();
+function retrySound(event){
+  if(!unlocked&&event.isTrusted&&
+     (event.type!=='pointerdown'||event.pointerType==='mouse'))startSound();
 }
-soundControl.addEventListener('click',()=>{
-  if(soundEnabled||!music.paused){stopSound();return}
-  autoPending=false;startSound();
-});
-// Tenta tocar imediatamente. Navegadores que bloqueiam autoplay com áudio
-// liberam a nova tentativa no primeiro toque/clique ou tecla do visitante.
-if(autoPending){
+const envelope=document.querySelector('#envelope-intro'),seal=document.querySelector('#open-envelope');
+// A folha que emerge é uma cópia fiel da capa já preenchida (inclusive a data).
+const emergingCover=pages[0].cloneNode(true);
+emergingCover.classList.add('active');
+emergingCover.removeAttribute('aria-label');
+emergingCover.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+envelope.querySelector('.envelope-letter').append(emergingCover);
+let openingEnvelope=false;
+let envelopeFinished=false;
+function finishEnvelope(){
+  if(envelopeFinished)return;
+  envelopeFinished=true;
+  envelope.remove();
+  album.inert=false;
+  album.focus({preventScroll:true});
+}
+seal.addEventListener('click',()=>{
+  if(openingEnvelope)return;
+  openingEnvelope=true;
+  // play() é chamado diretamente pelo clique/toque no lacre.
+  unlockEvents.forEach(type=>document.addEventListener(type,retrySound,{capture:true,passive:true}));
+  music.addEventListener('playing',removeUnlockListeners,{once:true});
   startSound();
-  const retry=event=>{
-    if(autoPending&&!soundEnabled&&event.isTrusted&&!(event.target instanceof Element&&event.target.closest('#sound-control')))startSound();
-  };
-  document.addEventListener('pointerup',retry,{capture:true});
-  document.addEventListener('click',retry,{capture:true});
-  document.addEventListener('keydown',retry,{capture:true});
-}
-function playPaper(){if(soundEnabled){paperSound.currentTime=0;paperSound.play().catch(()=>{});}}
+  seal.disabled=true;
+  envelope.classList.add('opening');
+  setTimeout(finishEnvelope,reduced.matches?160:7250);
+});
+envelope.addEventListener('animationend',e=>{
+  if(e.target===envelope&&e.animationName==='intro-reveal')finishEnvelope();
+});
 
 function reset(){
   sheets.forEach((s,i)=>{
@@ -57,7 +73,6 @@ function reset(){
     pages[i].setAttribute('aria-hidden',String(i!==index));pages[i].inert=i!==index;
   });
   announcement.textContent='Página '+(index+1)+' de '+sheets.length;
-  updateSoundControl();
 
 }
 
@@ -168,7 +183,7 @@ function complete(commit,t){
 }
 function finish(commit){
   if(!turn||locked)return;
-  locked=true;cancelAnimationFrame(raf);if(commit)playPaper();
+  locked=true;cancelAnimationFrame(raf);
   const t=turn,end=commit?1:0,from=t.p,distance=Math.abs(end-from);
   if(reduced.matches){complete(commit,t);return}
   // A página completa leva quase 3 segundos, com aceleração e frenagem graduais.
@@ -210,5 +225,5 @@ album.addEventListener('pointerup',e=>{
 album.addEventListener('pointercancel',()=>{drag=null;if(turn)finish(false)});
 window.addEventListener('resize',()=>{if(turn){cancelAnimationFrame(raf);drag=null;complete(false,turn)}});
 album.addEventListener('wheel',e=>{e.preventDefault();clearTimeout(wheelTimer);const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!wheelBlocked&&!locked&&Math.abs(d)>15){wheelBlocked=true;go(index+(d>0?1:-1))}wheelTimer=setTimeout(()=>wheelBlocked=false,TURN_MS)},{passive:false});
-document.addEventListener('keydown',e=>{if(e.target.closest('button,a,input,select,textarea'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?last:index+(['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:-1))}});
+document.addEventListener('keydown',e=>{if(!envelopeFinished)return;if(e.target.closest('button,a,input,select,textarea'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?last:index+(['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:-1))}});
 reset();

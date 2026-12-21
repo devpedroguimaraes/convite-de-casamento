@@ -11,7 +11,8 @@ window.CASAMENTO = {
   fotos: [],                // Ex.: ["fotos/foto-1.webp","fotos/foto-2.webp"]
   historia: "",             // Texto pessoal dos noivos
   orientacoes: "",
-  musicaArquivo: "musica.mp3", // Troque pelo arquivo de áudio autorizado
+  musicaArquivo: "velha-infancia-piano.mp3", // Áudio fornecido pelo usuário
   musicaAutoplay: true,
-  musicaVolume: 0.30
+  musicaVolume: 0.30,
+  musicaVelocidade: 1.13
 };

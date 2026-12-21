@@ -1,12 +1,12 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
-Versão 7 — Reprodução automática (trilha provisória)
+Versão 11 — Envelope em tela cheia, abertura lenta
 
 1. Extraia todos os arquivos em uma pasta e abra index.html.
 2. Arraste a folha para a esquerda (avançar) ou para a direita (voltar). Não há controles de navegação.
-3. A trilha tenta iniciar automaticamente ao abrir o convite. Caso o navegador impeça isso, tenta novamente no primeiro toque/clique. O controle Som permite desligar. A versão usa a trilha original provisória; para incluir Esperando na Janela, substitua musicaArquivo em casamento.js por uma gravação autorizada.
+3. Toque no lacre dourado P&E para abrir o envelope em tela cheia com animação de aproximadamente 7,2 segundos e revelação da capa original; a trilha inicia nesse mesmo gesto, respeitando o bloqueio de reprodução automática dos navegadores. Não há botão de música nem controles de áudio visíveis. A reprodução seguirá automaticamente durante a leitura. A trilha é a gravação Velha Infância, piano (Sidney Piano), fornecida pelo usuário, em velocidade 1,13× com preservação da tonalidade. Não há efeitos sonoros de virada.
 4. Preencha casamento.js com os dados reais: data ISO com fuso, locais, endereços, traje, fotos, história, lista de presentes e WhatsApp (DDI + DDD + número).
 5. A contagem regressiva e o calendário serão exibidos com a data configurada. Mapas, presentes e WhatsApp só aparecem quando seus dados específicos estiverem preenchidos. A confirmação acontece no WhatsApp; não há armazenamento nem envio automático pelo convite.
 6. Envie todos os arquivos, incluindo imagens e áudios, para hospedagem estática quando estiver pronto.
 
-O visual usa uma imagem floral e textura de papel criadas para este projeto. A música instrumental e o som de papel são originais, sintetizados para o convite.
+O visual usa uma imagem floral e textura de papel criadas para este projeto. A trilha instrumental desta versão foi fornecida pelo usuário.
 Dados reais ainda pendentes; não há fotos do casal nesta versão.

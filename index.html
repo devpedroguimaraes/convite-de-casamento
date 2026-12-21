@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="shell">
-<main id="album" class="album" aria-label="Páginas do convite. Arraste horizontalmente ou use as setas do teclado." tabindex="0">
+<main inert id="album" class="album" aria-label="Páginas do convite. Arraste horizontalmente ou use as setas do teclado." tabindex="0">
 <div class="track" id="track">
 <div class="sheet"><section class="page cover" aria-label="Capa do convite">
 <div class="cover-photo"></div><div class="frame"></div>
@@ -65,9 +65,21 @@
 </section><div class="verso" aria-hidden="true"></div></div>
 </div>
 </main>
+<section class="envelope-intro" id="envelope-intro" aria-label="Envelope do convite de casamento">
+  <div class="envelope-setting">
+    <div class="envelope-scene">
+      <div class="envelope-base"></div>
+      <div class="envelope-liner"></div>
+      <div class="envelope-letter" aria-hidden="true"></div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-flap"></div>
+      <button type="button" class="wax-seal" id="open-envelope" aria-label="Abrir o envelope de Pedro e Eduarda"><span>P<i>&amp;</i>E</span></button>
+    </div>
+    <p class="envelope-prompt">Toque no lacre para abrir</p>
+  </div>
+</section>
 <p id="announcement" class="sr-only" aria-live="polite">Página 1 de 10</p>
-<button id="sound-control" class="sound-control" type="button" aria-label="Ativar música e som de papel" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span class="sound-label">Som</span></button>
-<audio id="music" loop preload="auto" src="musica.mp3"></audio><audio id="paper-sound" preload="none" src="folha.mp3"></audio>
+<audio id="music" loop preload="auto" src="velha-infancia-piano.mp3"></audio>
 </div>
 <script src="casamento.js"></script><script src="details.js"></script><script src="app.js"></script>
 </body>
