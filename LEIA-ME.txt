@@ -1,12 +1,12 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
-Versão 11 — Envelope em tela cheia, abertura lenta
+Versão 13 — Segunda página com fotografia original
 
 1. Extraia todos os arquivos em uma pasta e abra index.html.
 2. Arraste a folha para a esquerda (avançar) ou para a direita (voltar). Não há controles de navegação.
 3. Toque no lacre dourado P&E para abrir o envelope em tela cheia com animação de aproximadamente 7,2 segundos e revelação da capa original; a trilha inicia nesse mesmo gesto, respeitando o bloqueio de reprodução automática dos navegadores. Não há botão de música nem controles de áudio visíveis. A reprodução seguirá automaticamente durante a leitura. A trilha é a gravação Velha Infância, piano (Sidney Piano), fornecida pelo usuário, em velocidade 1,13× com preservação da tonalidade. Não há efeitos sonoros de virada.
-4. Preencha casamento.js com os dados reais: data ISO com fuso, locais, endereços, traje, fotos, história, lista de presentes e WhatsApp (DDI + DDD + número).
-5. A contagem regressiva e o calendário serão exibidos com a data configurada. Mapas, presentes e WhatsApp só aparecem quando seus dados específicos estiverem preenchidos. A confirmação acontece no WhatsApp; não há armazenamento nem envio automático pelo convite.
+4. Preencha casamento.js com os dados reais: data ISO com fuso, locais, endereços, fotos e história.
+5. A contagem regressiva e o calendário serão exibidos com a data configurada. Os mapas só aparecem quando os locais estiverem preenchidos. Não há páginas de orientações aos convidados, presentes ou confirmação de presença.
 6. Envie todos os arquivos, incluindo imagens e áudios, para hospedagem estática quando estiver pronto.
 
 O visual usa uma imagem floral e textura de papel criadas para este projeto. A trilha instrumental desta versão foi fornecida pelo usuário.
-Dados reais ainda pendentes; não há fotos do casal nesta versão.
+A segunda página usa a fotografia original fornecida pelo usuário, sem alterações no arquivo de imagem. A galeria permanece aguardando outras fotos e os dados reais ainda estão pendentes.

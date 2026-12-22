@@ -22,13 +22,9 @@ if(date&&!Number.isNaN(date.getTime())){
 }
 set('[data-story]',cfg.historia);set('[data-venue]',cfg.local);set('[data-address]',cfg.endereco);
 set('[data-reception]',cfg.recepcao);set('[data-reception-address]',cfg.enderecoRecepcao);
-set('[data-attire]',cfg.traje);set('[data-guidance]',cfg.orientacoes);
 const mapURL=address=>address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'';
 enableLink('[data-map]',mapURL([cfg.local,cfg.endereco].filter(Boolean).join(', ')));
 enableLink('[data-reception-map]',mapURL([cfg.recepcao,cfg.enderecoRecepcao].filter(Boolean).join(', ')));
-if(typeof cfg.presentesUrl==='string'&&/^https?:\/\//i.test(cfg.presentesUrl))enableLink('[data-gift-link]',cfg.presentesUrl,'[data-gift-pending]');
-const tel=String(cfg.whatsapp||'').replace(/\D/g,'');
-if(/^\d{10,15}$/.test(tel))enableLink('[data-rsvp-link]','https://wa.me/'+tel+'?text='+encodeURIComponent('Olá, Pedro e Eduarda! Gostaria de confirmar minha presença no casamento.'),'[data-rsvp-pending]');
 if(Array.isArray(cfg.fotos)&&cfg.fotos.length){
   const gallery=find('#photo-album');gallery.replaceChildren();gallery.classList.add('has-photos');
   cfg.fotos.slice(0,4).forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='Pedro e Eduarda — fotografia '+(i+1);gallery.append(img);});
