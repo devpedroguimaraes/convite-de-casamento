@@ -25,7 +25,3 @@ set('[data-reception]',cfg.recepcao);set('[data-reception-address]',cfg.endereco
 const mapURL=address=>address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'';
 enableLink('[data-map]',mapURL([cfg.local,cfg.endereco].filter(Boolean).join(', ')));
 enableLink('[data-reception-map]',mapURL([cfg.recepcao,cfg.enderecoRecepcao].filter(Boolean).join(', ')));
-if(Array.isArray(cfg.fotos)&&cfg.fotos.length){
-  const gallery=find('#photo-album');gallery.replaceChildren();gallery.classList.add('has-photos');
-  cfg.fotos.slice(0,4).forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='Pedro e Eduarda — fotografia '+(i+1);gallery.append(img);});
-}

@@ -5,7 +5,7 @@ window.CASAMENTO = {
   endereco: "",
   recepcao: "",
   enderecoRecepcao: "",
-  fotos: [],                // Ex.: ["fotos/foto-1.webp","fotos/foto-2.webp"]
+
   historia: "",             // Texto pessoal dos noivos
   musicaArquivo: "velha-infancia-piano.mp3", // Áudio fornecido pelo usuário
   musicaAutoplay: true,
