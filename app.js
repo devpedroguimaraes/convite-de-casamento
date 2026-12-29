@@ -42,11 +42,16 @@ emergingCover.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
 envelope.querySelector('.envelope-letter').append(emergingCover);
 let openingEnvelope=false;
 let envelopeFinished=false;
+const swipeHint=document.querySelector('#swipe-hint');
+function syncSwipeHint(){
+  swipeHint.hidden=!envelopeFinished||index>=last||!!turn;
+}
 function finishEnvelope(){
   if(envelopeFinished)return;
   envelopeFinished=true;
   envelope.remove();
   album.inert=false;
+  syncSwipeHint();
   album.focus({preventScroll:true});
 }
 seal.addEventListener('click',()=>{
@@ -73,10 +78,12 @@ function reset(){
     pages[i].setAttribute('aria-hidden',String(i!==index));pages[i].inert=i!==index;
   });
   announcement.textContent='Página '+(index+1)+' de '+sheets.length;
+  syncSwipeHint();
 
 }
 
 function prepare(target){
+  swipeHint.hidden=true;
   const forward=target>index,leaf=sheets[forward?index:target],under=sheets[forward?target:index];
   const w=album.clientWidth,h=album.clientHeight,step=w/PANELS;
   sheets.forEach(s=>s.classList.remove('current'));

@@ -105,3 +105,10 @@ body{background:#363d2e}.shell{background:#e4e6d5;box-shadow:0 22px 100px #111b1
 @media(max-height:720px){.photo-letter{padding-top:65px;padding-bottom:42px}.photo-letter-heading .kicker{margin-bottom:5px;font-size:16px}.photo-letter-heading h2{font-size:clamp(28px,7.8vw,38px)}.photo-letter-message p{font-size:15px;line-height:1.34;margin-bottom:7px}.photo-letter-message .signature{margin-top:7px;font-size:20px}}
 @media(max-height:580px){.photo-letter{padding-top:59px;padding-bottom:30px}.photo-letter-heading h2{font-size:clamp(25px,6.9vw,32px)}.photo-letter-message p{font-size:14px;line-height:1.26;margin-bottom:5px}.photo-letter-message .signature{font-size:18px;margin-top:5px}.photo-letter-image img{object-position:50% 59%}}
 @media(max-height:480px){.photo-letter{padding-top:50px;padding-bottom:12px}.photo-letter-heading .kicker{display:none}.photo-letter-heading h2{font-size:23px}.photo-letter-message p{font-size:13px}.photo-letter-message .signature{font-size:16px}.photo-letter-content{gap:2px}}
+
+/* Indicação discreta de gesto; não é um botão e não interfere na virada. */
+.swipe-hint{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:6px;color:var(--olive,#596344);background:#f8f4e9d9;border-radius:4px;padding:4px 6px;font:italic clamp(11px,3vw,13px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:.01em;white-space:nowrap;pointer-events:none;user-select:none}
+.swipe-hint-arrow{display:inline-block;font:normal 19px/1 Georgia,serif;animation:swipe-hint-motion 2.6s ease-in-out infinite}
+@keyframes swipe-hint-motion{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media(max-height:580px){.swipe-hint{bottom:max(5px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));padding:2px 4px;font-size:11px}.swipe-hint-arrow{font-size:16px}.photo-letter{padding-bottom:max(32px,calc(env(safe-area-inset-bottom) + 26px))}}
+@media(prefers-reduced-motion:reduce){.swipe-hint-arrow{animation:none}}
