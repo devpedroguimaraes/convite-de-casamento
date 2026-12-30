@@ -1,5 +1,5 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
-Versão 16 — Envelope romântico | 6 páginas
+Versão 18 — Rodapés ajustados e encerramento refinado | 6 páginas
 
 COMO PUBLICAR
 1. Extraia o ZIP. Entre na pasta convite-de-casamento-main.
@@ -48,3 +48,7 @@ NOVO ENVELOPE V16
 Lacre de cera champanhe com monograma P&E e oliveiras em relevo.
 Fita de seda animada e detalhes florais, mantendo a revelação lenta da capa.
 Inclua lacre-champanhe.webp e ramo-romantico.webp ao publicar.
+
+AJUSTES V17
+A segunda e a última páginas possuem assinatura em rodapé independente, abaixo
+da moldura. A margem respeita a área segura do dispositivo. As duas fotos usam o mesmo degradê nas bordas, sem moldura individual.
