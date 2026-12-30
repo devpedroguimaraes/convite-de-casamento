@@ -67,7 +67,7 @@ seal.addEventListener('click',()=>{
   if(music.paused)startSound();
   seal.disabled=true;
   envelope.classList.add('opening');
-  setTimeout(finishEnvelope,reduced.matches?160:7250);
+  setTimeout(finishEnvelope,reduced.matches?160:7800);
 });
 envelope.addEventListener('animationend',e=>{
   if(e.target===envelope&&e.animationName==='intro-reveal')finishEnvelope();

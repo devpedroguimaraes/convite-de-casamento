@@ -137,3 +137,54 @@ body{background:#363d2e}.shell{background:#e4e6d5;box-shadow:0 22px 100px #111b1
 @media(max-height:720px){.closing.premium-page{padding-top:66px;padding-bottom:42px}.closing-heading h2{font-size:clamp(29px,8vw,38px)}.closing-message p{font-size:15px;line-height:1.3}.closing-message .signature{font-size:20px}.rsvp-action{margin-top:8px;padding:9px 15px}}
 @media(max-height:580px){.closing.premium-page{padding-top:58px;padding-bottom:32px}.closing-heading h2{font-size:28px}.closing-heading .kicker{font-size:15px;margin-bottom:4px}.closing-message p{font-size:14px;line-height:1.25;margin-bottom:4px}.closing-message .signature{font-size:18px;margin-top:4px}.rsvp-action{font-size:12px;padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){.wax-seal::after{animation:none;opacity:0}}
+
+/* v16 – papelaria romântica: cada peça continua independente para abrir como um envelope real. */
+.envelope-intro{background:#424c36}
+.envelope-scene{--ribbon-height:clamp(34px,7.6vw,53px);--wax-size:clamp(120px,31vw,154px);--paper-texture:url('papel.webp');perspective:1700px}
+.envelope-base{background:linear-gradient(142deg,#526044,#35442f 78%);box-shadow:inset 0 0 0 1px #26321d88}
+.envelope-liner{background:radial-gradient(ellipse at 50% -6%,#bcbfa08c,transparent 68%),linear-gradient(155deg,#788564,#424f36);box-shadow:inset 0 0 54px #26321e66}
+.envelope-pocket{clip-path:polygon(0 0,50% 49%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#788462,#63724f 36%,#4e5d40 100%);box-shadow:inset 0 0 0 1px #34452d80}
+.envelope-pocket::before{background:linear-gradient(120deg,#81906c,#62704f 65%,#546445);filter:drop-shadow(4px 1px 6px #29351e6b)}
+.envelope-pocket::after{background:linear-gradient(12deg,#566648,#84916c 63%,#697855);clip-path:polygon(0 100%,50% 42%,100% 100%);box-shadow:inset 0 -2px 5px #34422b55}
+.envelope-flap{clip-path:polygon(0 0,100% 0,100% .6%,53% 49.5%,51.5% 51.3%,50% 51.8%,48.5% 51.3%,47% 49.5%,0 .6%);background:linear-gradient(155deg,#a0aa86 0%,#83906c 37%,#71805d 67%,#5e6f4e 100%);filter:drop-shadow(0 10px 7px #202f1c9e)}
+.envelope-flap::after{background:linear-gradient(135deg,#f4f2da0d,#1d331b12),var(--paper-texture) center 50%/300% 280%;mix-blend-mode:soft-light;opacity:.53}
+.envelope-pocket::before,.envelope-pocket::after{background-blend-mode:soft-light;background-image:linear-gradient(120deg,#84906e,#657352 65%,#536545),var(--paper-texture);background-size:100% 100%,300% 280%;background-position:center}
+.envelope-pocket::after{background-image:linear-gradient(18deg,#586849,#909d78 68%,#6c7b58),var(--paper-texture)}
+.envelope-flowers,.envelope-emboss{position:absolute;pointer-events:none;background-image:url('ramo-romantico.webp');background-repeat:no-repeat;background-position:center;background-size:contain}
+.envelope-flowers{width:66%;height:36%;left:-16%;bottom:-4%;z-index:4;transform:rotate(-18deg);filter:drop-shadow(3px 6px 6px #202d1c55)}
+.envelope-emboss{width:55%;height:32%;right:-13%;top:-5%;z-index:5;transform:rotate(154deg);filter:grayscale(1) contrast(.65) drop-shadow(1px 1px 1px #263720) drop-shadow(-1px -1px 1px #d6e2b7);mix-blend-mode:soft-light;opacity:.48}
+.envelope-ribbon{position:absolute;top:49%;height:var(--ribbon-height);width:51%;z-index:5;transform:translateY(-50%);overflow:hidden;background:linear-gradient(177deg,#a48e67 0%,#d8c9a9 4%,#ecdfc2 14%,#c8b491 31%,#f3e9cf 48%,#e0ceb0 61%,#b49e79 81%,#eaddc1 96%,#9b896a 100%);box-shadow:0 5px 8px #26332049,inset 0 1px 2px #fff6e3a8;pointer-events:none}
+.envelope-ribbon::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff8ef0e 0px,#fff8ef0e 1px,#382d1710 2px,transparent 3px),linear-gradient(105deg,#634c3026,transparent 35%,#fff9df56 76%,#8c765759);mix-blend-mode:soft-light}
+.ribbon-left{left:0;transform:translateY(-50%) rotate(-1.5deg);transform-origin:right center;clip-path:polygon(0 0,100% 3%,100% 100%,0 98%)}
+.ribbon-right{right:0;transform:translateY(-50%) rotate(1.5deg);transform-origin:left center;clip-path:polygon(0 3%,100% 0,100% 98%,0 100%)}
+.wax-seal{z-index:6;width:var(--wax-size);height:var(--wax-size);overflow:visible;background:none;box-shadow:none;border-radius:0;isolation:isolate;color:#78552c;filter:drop-shadow(2px 7px 6px #28331d78)}
+.wax-seal::before,.wax-seal::after{display:none}
+.wax-seal .seal-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.wax-seal .seal-fallback{visibility:hidden}
+.wax-seal:hover{filter:drop-shadow(2px 8px 7px #28331d80) brightness(1.035)}
+.wax-seal:focus-visible{outline:2px solid #f5e4bb;border-radius:48%;outline-offset:0}
+.envelope-prompt{z-index:7;top:calc(49% + var(--wax-size,154px) * .56 + 18px);font-size:clamp(14px,3.8vw,17px);color:#fff4de;letter-spacing:.035em;text-shadow:0 1px 4px #263621b0}
+/* A fita desliza para os lados, depois o selo se desprende e a tampa levanta. */
+.envelope-intro.opening .ribbon-left{animation:ribbon-slide-left 1.65s .26s cubic-bezier(.37,.02,.28,1) forwards}
+.envelope-intro.opening .ribbon-right{animation:ribbon-slide-right 1.65s .26s cubic-bezier(.37,.02,.28,1) forwards}
+.envelope-intro.opening .wax-seal{animation:seal-release 1.35s .12s cubic-bezier(.35,.03,.25,1) forwards}
+.envelope-intro.opening .envelope-flowers{animation:flower-release 3.5s 3.1s cubic-bezier(.35,.02,.22,1) forwards}
+.envelope-intro.opening .envelope-emboss{animation:emboss-release 2.45s .6s ease-in-out forwards}
+.envelope-intro.opening .envelope-flap{animation:flap-unfold 2.65s 1s cubic-bezier(.35,.02,.2,1) forwards,flap-away 3.5s 3.65s cubic-bezier(.35,.02,.22,1) forwards}
+.envelope-intro.opening .envelope-letter{animation:cover-emerge 3.75s 2.9s cubic-bezier(.3,.04,.22,1) forwards}
+.envelope-intro.opening .envelope-base,.envelope-intro.opening .envelope-liner,.envelope-intro.opening .envelope-pocket{animation:pocket-away 3.5s 3.65s cubic-bezier(.35,.02,.22,1) forwards}
+.envelope-intro.opening{animation:intro-reveal .6s 7.15s ease forwards}
+@keyframes ribbon-slide-left{0%{transform:translateY(-50%) rotate(-1.5deg);opacity:1}38%{transform:translate(-7%,-44%) rotate(-6deg)}100%{transform:translate(-110%,14%) rotate(-15deg);opacity:.4}}
+@keyframes ribbon-slide-right{0%{transform:translateY(-50%) rotate(1.5deg);opacity:1}38%{transform:translate(7%,-42%) rotate(6deg)}100%{transform:translate(110%,12%) rotate(15deg);opacity:.4}}
+@keyframes flower-release{to{translate:0 330%;opacity:.2}}
+@keyframes emboss-release{0%,20%{opacity:.48}100%{opacity:0;translate:0 -26%}}
+@media(max-height:520px){.envelope-scene{--wax-size:clamp(80px,25vh,120px);--ribbon-height:clamp(25px,8vh,39px)}.envelope-flowers{height:35%;width:50%}.envelope-prompt{top:calc(49% + var(--wax-size)*.57 + 8px);font-size:14px}}
+@media(prefers-reduced-motion:reduce){.envelope-intro.opening,.envelope-intro.opening *{animation-duration:.12s!important;animation-delay:0s!important}}
+.envelope-setting{--wax-size:clamp(120px,31vw,154px)}
+@media(max-height:520px){.envelope-setting{--wax-size:clamp(80px,25vh,120px)}}
+/* Mantém todas as dobras em tons de oliva, inclusive sobre a textura clara. */
+.envelope-pocket::before,.envelope-pocket::after{background-blend-mode:multiply,normal}
+.envelope-pocket::before{background-image:linear-gradient(120deg,#899676,#788664 65%,#657653),var(--paper-texture)}
+.envelope-pocket::after{background-image:linear-gradient(18deg,#667858,#94a181 68%,#7d8d69),var(--paper-texture)}
+.envelope-flap::after{opacity:.38}
+.envelope-prompt{color:#fff8e5;text-shadow:0 1px 3px #27351c,0 2px 8px #263621ba}

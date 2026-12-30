@@ -1,5 +1,5 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
-Versão 15 — Acabamento premium | 6 páginas
+Versão 16 — Envelope romântico | 6 páginas
 
 COMO PUBLICAR
 1. Extraia o ZIP. Entre na pasta convite-de-casamento-main.
@@ -13,7 +13,7 @@ COMO PUBLICAR
    O WhatsApp pode manter a prévia anterior em cache durante algum tempo.
 
 EXPERIÊNCIA
-- Toque no lacre P&E. A abertura leva aproximadamente 7,2 segundos.
+- Toque no lacre P&E. A abertura leva aproximadamente 7,8 segundos.
 - Navegação por gesto horizontal, setas do teclado ou roda do mouse.
 - A dica de arraste pertence somente à capa, e desaparece durante a virada.
 - A folha acompanha o gesto; ao soltar, termina ou volta à posição inicial.
@@ -43,3 +43,8 @@ Imagens e trilha — mantenha junto do index.html
 
 Arquivos antigos css/style.css, js/app.js, folha.mp3 e musica.mp3 não são usados
 pela versão atual e podem ser removidos do repositório.
+
+NOVO ENVELOPE V16
+Lacre de cera champanhe com monograma P&E e oliveiras em relevo.
+Fita de seda animada e detalhes florais, mantendo a revelação lenta da capa.
+Inclua lacre-champanhe.webp e ramo-romantico.webp ao publicar.

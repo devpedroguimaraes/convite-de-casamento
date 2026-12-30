@@ -22,7 +22,7 @@
 <link rel="preload" as="image" href="cover.webp">
 <link rel="preload" as="image" href="papel.webp">
 <title>Pedro &amp; Eduarda | Convite de Casamento</title>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div class="shell">
@@ -90,8 +90,12 @@
       <div class="envelope-liner"></div>
       <div class="envelope-letter" aria-hidden="true"></div>
       <div class="envelope-pocket"></div>
+      <div class="envelope-flowers" aria-hidden="true"></div>
+      <div class="envelope-emboss" aria-hidden="true"></div>
       <div class="envelope-flap"></div>
-      <button type="button" class="wax-seal" id="open-envelope" aria-label="Abrir o envelope de Pedro e Eduarda"><span>P<i>&amp;</i>E</span></button>
+      <div class="envelope-ribbon ribbon-left" aria-hidden="true"></div>
+      <div class="envelope-ribbon ribbon-right" aria-hidden="true"></div>
+      <button type="button" class="wax-seal" id="open-envelope" aria-label="Abrir o envelope de Pedro e Eduarda"><span class="seal-fallback" aria-hidden="true">P<i>&amp;</i>E</span><img class="seal-art" src="lacre-champanhe.webp" alt="" draggable="false"></button>
     </div>
     <p class="envelope-prompt">Toque no lacre para abrir</p>
   </div>
@@ -99,6 +103,6 @@
 <p id="announcement" class="sr-only" aria-live="polite">Página 1 de 6</p>
 <audio id="music" loop preload="metadata" src="velha-infancia-piano.mp3"></audio>
 </div>
-<script src="casamento.js?v=15"></script><script src="details.js?v=15"></script><script src="app.js?v=15"></script>
+<script src="casamento.js?v=15"></script><script src="details.js?v=15"></script><script src="app.js?v=16"></script>
 </body>
 </html>
