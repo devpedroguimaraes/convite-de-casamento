@@ -6,6 +6,7 @@ window.CASAMENTO = {
   recepcao: "",
   enderecoRecepcao: "",
 
+  whatsapp: "",             // DDI + DDD + número, apenas dígitos (ex.: 55...)
   historia: "",             // Texto pessoal dos noivos
   musicaArquivo: "velha-infancia-piano.mp3", // Áudio fornecido pelo usuário
   musicaAutoplay: true,

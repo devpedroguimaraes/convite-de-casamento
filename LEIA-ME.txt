@@ -1,12 +1,45 @@
 CONVITE DE CASAMENTO — PEDRO & EDUARDA
-Versão 14 — Convite de 6 páginas
+Versão 15 — Acabamento premium | 6 páginas
 
-1. Extraia todos os arquivos em uma pasta e abra index.html.
-2. Arraste a folha para a esquerda (avançar) ou para a direita (voltar). Não há botões de navegação. Uma indicação discreta no canto inferior direito orienta o gesto e some durante a virada e na última folha.
-3. Toque no lacre dourado P&E para abrir o envelope em tela cheia com animação de aproximadamente 7,2 segundos e revelação da capa original; a trilha inicia nesse mesmo gesto, respeitando o bloqueio de reprodução automática dos navegadores. Não há botão de música nem controles de áudio visíveis. A reprodução seguirá automaticamente durante a leitura. A trilha é a gravação Velha Infância, piano (Sidney Piano), fornecida pelo usuário, em velocidade 1,13× com preservação da tonalidade. Não há efeitos sonoros de virada.
-4. Preencha casamento.js com os dados reais: data ISO com fuso, locais, endereços e história.
-5. A contagem regressiva e o calendário serão exibidos com a data configurada. Os mapas só aparecem quando os locais estiverem preenchidos. Não há páginas de orientações aos convidados, presentes ou confirmação de presença.
-6. Envie todos os arquivos, incluindo imagens e áudios, para hospedagem estática quando estiver pronto.
+COMO PUBLICAR
+1. Extraia o ZIP. Entre na pasta convite-de-casamento-main.
+2. Abra index.html no navegador para uma prévia local.
+3. No GitHub, substitua os arquivos da raiz do repositório por TODOS os arquivos
+   desta pasta (não envie a pasta como um nível adicional).
+4. A página principal é index.html. Faça o commit e aguarde a atualização do GitHub Pages.
+5. Os links para compartilhamento estão configurados para:
+   https://devpedroguimaraes.github.io/convite-de-casamento/
+   Se o endereço mudar, atualize og:url, og:image, twitter:image e canonical no HTML.
+   O WhatsApp pode manter a prévia anterior em cache durante algum tempo.
 
-O visual usa uma imagem floral e textura de papel criadas para este projeto. A trilha instrumental desta versão foi fornecida pelo usuário.
-A segunda página usa a fotografia original fornecida pelo usuário, sem alterações no arquivo de imagem. Os dados reais ainda estão pendentes.
+EXPERIÊNCIA
+- Toque no lacre P&E. A abertura leva aproximadamente 7,2 segundos.
+- Navegação por gesto horizontal, setas do teclado ou roda do mouse.
+- A dica de arraste pertence somente à capa, e desaparece durante a virada.
+- A folha acompanha o gesto; ao soltar, termina ou volta à posição inicial.
+- A trilha instrumental fornecida pelos noivos foi comprimida, preservando a
+  gravação e a reprodução em 1,13x. O navegador pode impedir reprodução automática;
+  nesse caso, o próprio toque no lacre libera a trilha, sem botão adicional.
+- Não há efeitos sonoros de página, nem botões de navegação.
+- A foto original é preservada no arquivo WebP, inclusive na última página.
+- A animação respeita a preferência de movimento reduzido do dispositivo.
+
+PERSONALIZAR
+Edite casamento.js e informe dataISO (com fuso), locais, endereços,
+história e whatsapp (DDI 55 + DDD + número). Ex.: formato 55DDXXXXXXXXX.
+A contagem regressiva, o calendário, os mapas e a confirmação de presença
+aparecem automaticamente conforme os respectivos dados forem preenchidos.
+A confirmação abre uma mensagem pronta no WhatsApp, sem enviar automaticamente.
+Deixamos os dados reais em branco e o botão de confirmação oculto até a configuração.
+
+ARQUIVOS
+index.html  — estrutura das seis páginas
+style.css   — estilos, envelope e efeitos
+app.js      — navegação e música
+casamento.js / details.js — dados e funcionalidades
+convite-social.jpg — prévia do link (1200 × 630)
+favicon.png — ícone P&E
+Imagens e trilha — mantenha junto do index.html
+
+Arquivos antigos css/style.css, js/app.js, folha.mp3 e musica.mp3 não são usados
+pela versão atual e podem ser removidos do repositório.

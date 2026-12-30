@@ -1,7 +1,7 @@
 'use strict';
 const album=document.querySelector('#album'),track=document.querySelector('#track'),sheets=[...document.querySelectorAll('.sheet')],pages=sheets.map(s=>s.querySelector('.page')),announcement=document.querySelector('#announcement');
 const last=sheets.length-1,reduced=window.matchMedia('(prefers-reduced-motion: reduce)'),clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
-const TURN_MS=2800, PANELS=24, PERSPECTIVE=4000;
+const TURN_MS=2800, PANELS=window.matchMedia("(max-width: 600px)").matches?18:24, PERSPECTIVE=4000;
 let index=0,drag=null,turn=null,locked=false,wheelBlocked=false,wheelTimer,raf=0;
 const music=document.querySelector('#music');
 const audioConfig=window.CASAMENTO||{};
@@ -44,7 +44,9 @@ let openingEnvelope=false;
 let envelopeFinished=false;
 const swipeHint=document.querySelector('#swipe-hint');
 function syncSwipeHint(){
-  swipeHint.hidden=!envelopeFinished||index>=last||!!turn;
+  const show=envelopeFinished&&index===0&&!turn;
+  swipeHint.hidden=!show;
+  album.classList.toggle('show-cover-hint',show);
 }
 function finishEnvelope(){
   if(envelopeFinished)return;
@@ -58,9 +60,11 @@ seal.addEventListener('click',()=>{
   if(openingEnvelope)return;
   openingEnvelope=true;
   // play() é chamado diretamente pelo clique/toque no lacre.
-  unlockEvents.forEach(type=>document.addEventListener(type,retrySound,{capture:true,passive:true}));
-  music.addEventListener('playing',removeUnlockListeners,{once:true});
-  startSound();
+  if(!unlocked){
+    unlockEvents.forEach(type=>document.addEventListener(type,retrySound,{capture:true,passive:true}));
+    music.addEventListener('playing',removeUnlockListeners,{once:true});
+  }
+  if(music.paused)startSound();
   seal.disabled=true;
   envelope.classList.add('opening');
   setTimeout(finishEnvelope,reduced.matches?160:7250);
@@ -84,6 +88,7 @@ function reset(){
 
 function prepare(target){
   swipeHint.hidden=true;
+  album.classList.remove("show-cover-hint");
   const forward=target>index,leaf=sheets[forward?index:target],under=sheets[forward?target:index];
   const w=album.clientWidth,h=album.clientHeight,step=w/PANELS;
   sheets.forEach(s=>s.classList.remove('current'));
@@ -107,7 +112,7 @@ function prepare(target){
 // Modelo geométrico comum ao desenho e ao cálculo do ponto segurado.
 function angleAt(phase,u){
   const base=-Math.PI*Math.pow(phase,1.36);
-  const bend=Math.min(1.38*Math.sin(Math.PI*phase),-base*1.8,(Math.PI+base)*1.8);
+  const bend=Math.min(1.62*Math.sin(Math.PI*phase),-base*1.8,(Math.PI+base)*1.8);
   return base-bend*(u-.5);
 }
 function projectedX(t,phase,grip){
@@ -146,13 +151,13 @@ function draw(progress){
     const u=(i+.5)/t.panels.length,a=angleAt(p,u),angle=a*180/Math.PI;
     const strip=t.panels[i],y=t.vertical*u*Math.sin(Math.PI*p)*.18;
     strip.strip.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+angle+'deg)';
-    const shade=clamp(Math.abs(Math.sin(a))*.22+Math.sin(Math.PI*p)*u*.09,0,.32);
+    const shade=clamp(Math.abs(Math.sin(a))*.19+Math.sin(Math.PI*p)*u*.14,0,.36);
     strip.light.style.opacity=String(shade);
-    strip.backside.style.opacity=String(clamp(.08+Math.abs(Math.sin(a))*.25));
+    strip.backside.style.opacity=String(clamp(.08+Math.abs(Math.sin(a))*.27));
     x+=t.step*Math.cos(a);z-=t.step*Math.sin(a);
   }
-  t.shadow.style.opacity=String(Math.sin(Math.PI*p)*.38);
-  t.shadow.style.width=Math.max(0,Math.min(t.w*.57,75+z*.21))+'px';
+  t.shadow.style.opacity=String(Math.sin(Math.PI*p)*.44);
+  t.shadow.style.width=Math.max(0,Math.min(t.w*.65,50+z*.34))+'px';
 }
 // A posição do dedo é aplicada diretamente, sem temporizador, velocidade
 // automática ou interpolação. Um dedo imóvel mantém a folha imóvel.
@@ -206,6 +211,7 @@ function finish(commit){
 }
 function go(n){
   if(locked||drag||turn)return;n=clamp(n,0,last);if(n===index)return;
+  if(reduced.matches){index=n;reset();return;}
   prepare(n);finish(true);
 }
 album.addEventListener('pointerdown',e=>{
@@ -230,7 +236,11 @@ album.addEventListener('pointerup',e=>{
   }
 });
 album.addEventListener('pointercancel',()=>{drag=null;if(turn)finish(false)});
+album.addEventListener('lostpointercapture',()=>{if(drag){drag=null;if(turn&&!locked)finish(false)}});
 window.addEventListener('resize',()=>{if(turn){cancelAnimationFrame(raf);drag=null;complete(false,turn)}});
 album.addEventListener('wheel',e=>{e.preventDefault();clearTimeout(wheelTimer);const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!wheelBlocked&&!locked&&Math.abs(d)>15){wheelBlocked=true;go(index+(d>0?1:-1))}wheelTimer=setTimeout(()=>wheelBlocked=false,TURN_MS)},{passive:false});
 document.addEventListener('keydown',e=>{if(!envelopeFinished)return;if(e.target.closest('button,a,input,select,textarea'))return;if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:e.key==='End'?last:index+(['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:-1))}});
 reset();
+
+// Tenta iniciar na entrada; navegadores que bloqueiam som liberam no lacre.
+if(audioConfig.musicaAutoplay!==false)startSound();

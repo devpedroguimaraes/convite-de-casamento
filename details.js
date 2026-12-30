@@ -25,3 +25,10 @@ set('[data-reception]',cfg.recepcao);set('[data-reception-address]',cfg.endereco
 const mapURL=address=>address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address):'';
 enableLink('[data-map]',mapURL([cfg.local,cfg.endereco].filter(Boolean).join(', ')));
 enableLink('[data-reception-map]',mapURL([cfg.recepcao,cfg.enderecoRecepcao].filter(Boolean).join(', ')));
+
+// Confirmação só aparece depois que os noivos informarem o número real.
+const whatsapp=String(cfg.whatsapp||'').replace(/\D/g,'');
+if(/^55[1-9]\d{9,10}$/.test(whatsapp)){
+  enableLink('[data-rsvp]','https://wa.me/'+whatsapp+'?text='+encodeURIComponent('Olá, Pedro e Eduarda! Gostaria de confirmar minha presença no casamento. Meu nome é: '));
+  document.querySelector('.closing').classList.add('has-rsvp');
+}

@@ -2,9 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eee9df"><meta name="description" content="Convite de casamento digital interativo">
+<meta name="theme-color" content="#363d2e"><meta name="description" content="Pedro e Eduarda convidam você a celebrar o começo de uma nova história. Abra o nosso convite de casamento.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pedro &amp; Eduarda | Nosso casamento">
+<meta property="og:description" content="O amor nos trouxe até aqui. Queremos celebrar com você.">
+<meta property="og:url" content="https://devpedroguimaraes.github.io/convite-de-casamento/">
+<meta property="og:image" content="https://devpedroguimaraes.github.io/convite-de-casamento/convite-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Pedro e Eduarda de mãos dadas na praia, em um convite floral">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pedro &amp; Eduarda | Nosso casamento">
+<meta name="twitter:description" content="O amor nos trouxe até aqui. Queremos celebrar com você.">
+<meta name="twitter:image" content="https://devpedroguimaraes.github.io/convite-de-casamento/convite-social.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://devpedroguimaraes.github.io/convite-de-casamento/">
+<link rel="preload" as="image" href="cover.webp">
+<link rel="preload" as="image" href="papel.webp">
 <title>Pedro &amp; Eduarda | Convite de Casamento</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div class="shell">
@@ -18,7 +36,12 @@
 <p class="intro">O amor nos trouxe até aqui.<br>Queremos celebrar com você.</p>
 <div class="fine-line"></div><p class="date-text" data-cover-date>Data a definir</p>
 </div>
-</section><div class="verso" aria-hidden="true"></div></div>
+</section><div class="verso" aria-hidden="true"></div>
+<div class="swipe-hint" id="swipe-hint" aria-hidden="true" hidden>
+  <span class="swipe-hint-arrow">←</span>
+  <span>Arraste para a esquerda</span>
+</div>
+</div>
 <div class="sheet"><section class="page letter premium-page photo-letter" aria-label="Mensagem dos noivos">
 <header class="brand" aria-label="Convite de casamento"><span class="monogram">P<span>&</span>E</span><span>O NOSSO CASAMENTO</span></header>
 <div class="content paper-content photo-letter-content">
@@ -50,15 +73,14 @@
 </section><div class="verso" aria-hidden="true"></div></div>
 <div class="sheet"><section class="page closing premium-page" aria-label="Encerramento">
 <header class="brand" aria-label="Convite de casamento"><span class="monogram">P<span>&</span>E</span><span>O NOSSO CASAMENTO</span></header>
-<div class="content closing-content"><span class="kicker">Até breve</span><h2>Esperamos<br>por você!</h2>
-<div class="fine-line"></div><p>A sua presença tornará o nosso dia ainda mais especial.</p>
+<div class="content closing-content closing-photo-content">
+<div class="closing-heading"><span class="kicker">Até breve</span><h2>Esperamos<br>por você!</h2></div>
+<div class="closing-photo"><img src="pedro-eduarda-original.webp" width="683" height="1024" alt="Pedro e Eduarda juntos na praia" decoding="async" draggable="false"></div>
+<div class="closing-message"><p>Obrigado por fazer parte da nossa história. A sua presença tornará o nosso dia ainda mais especial.</p>
 <span class="signature">Com carinho,<br>Pedro &amp; Eduarda</span>
-</div>
+<a class="action rsvp-action" data-rsvp hidden target="_blank" rel="noopener noreferrer">Confirmar presença</a>
+</div></div>
 </section><div class="verso" aria-hidden="true"></div></div>
-</div>
-<div class="swipe-hint" id="swipe-hint" aria-hidden="true" hidden>
-  <span class="swipe-hint-arrow">←</span>
-  <span>Arraste para a esquerda</span>
 </div>
 </main>
 <section class="envelope-intro" id="envelope-intro" aria-label="Envelope do convite de casamento">
@@ -75,8 +97,8 @@
   </div>
 </section>
 <p id="announcement" class="sr-only" aria-live="polite">Página 1 de 6</p>
-<audio id="music" loop preload="auto" src="velha-infancia-piano.mp3"></audio>
+<audio id="music" loop preload="metadata" src="velha-infancia-piano.mp3"></audio>
 </div>
-<script src="casamento.js"></script><script src="details.js"></script><script src="app.js"></script>
+<script src="casamento.js?v=15"></script><script src="details.js?v=15"></script><script src="app.js?v=15"></script>
 </body>
 </html>
